@@ -44,6 +44,14 @@ chart = alt.Chart(gm2000).mark_point(
 )
 #endregion
 
+# Legend sizes for a projector; kept out of the slide snippet
+chart = chart.configure_legend(
+    labelFontSize=16,
+    titleFontSize=18,
+    symbolSize=200,
+    labelLimit=0,
+)
+
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 # Scale up so the PNG is sharp on a 16:9 slide
 chart.save(str(OUTPUT), ppi=200)

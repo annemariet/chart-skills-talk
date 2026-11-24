@@ -51,7 +51,7 @@ Datasaurus (Matejka & Fitzmaurice, 2017)
 layout: two-cols-footer
 ---
 
-# Define your goal
+# Discovery or Communication?
 
 Two different types of goals — Discovery or Communication?
 
