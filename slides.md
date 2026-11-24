@@ -108,7 +108,7 @@ Source: http://www.storytellingwithdata.com/book/downloads
 layout: center
 ---
 
-# Visual encoding channels — ranked by accuracy
+# Channels: effectiveness ranks by attribute type
 
 <img src="/images/expressiveness-types-and-effectiveness-ranks.png" class="mx-auto mt-2" style="max-height:400px; object-fit:contain" />
 
@@ -117,6 +117,11 @@ layout: center
 ---
 
 # Clutter is your worst enemy
+
+<!-- 
+Clutter is any visual element that takes up space but does not increase understanding.
+The example shows a cluttered line chart before and after decluttering.
+-->
 
 <div class="grid grid-cols-2 gap-6 mt-4">
 <div>
@@ -181,16 +186,7 @@ layout: two-cols-header
 
 ::left::
 
-```python
-_gm2000 = gapminder[gapminder["year"] == 2000]
-_chart = alt.Chart(_gm2000).mark_point(
-    filled=True, tooltip=True
-).encode(
-    x="fertility:Q",
-    y="life_expect:Q",
-    color="region:N",
-)
-```
+<<< @/scripts/render_gog_chart.py#chart python
 
 ::right::
 
