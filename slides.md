@@ -170,6 +170,8 @@ layout: two-cols-header
 
 # How this vocabulary maps across frameworks
 
+Grammar of Graphics (GoG)
+
 | Munzner | GoG layer | Altair API |
 |---------|-----------|------------|
 | Mark | Geometry | `.mark_point()`, `.mark_line()`, `.mark_bar()`, … |
@@ -220,6 +222,30 @@ Three arms:
 - evident-skill
 - our-skill
 
-::footer::
+::tagline::
 
-chart-skills-lab
+Demo setup: [github.com/annemariet/chart-skills-lab](https://github.com/annemariet/chart-skills-lab)
+
+Skills: [github.com/annemariet/chart-skills](https://github.com/annemariet/chart-skills)
+
+---
+layout: center
+---
+
+# Want to go further?
+
+### Contact me
+
+[linkedin.com/in/annemariet](https://www.linkedin.com/in/annemariet/)
+
+[anne-marie.tousch.eu](https://anne-marie.tousch.eu/)
+
+### Contribute on GitHub
+
+Skills: [github.com/annemariet/chart-skills](https://github.com/annemariet/chart-skills)
+
+Demo setup: [github.com/annemariet/chart-skills-lab](https://github.com/annemariet/chart-skills-lab)
+
+### These slides
+
+[github.com/annemariet/chart-skills-talk](https://github.com/annemariet/chart-skills-talk)

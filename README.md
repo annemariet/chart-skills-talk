@@ -65,7 +65,7 @@ Do not run `npm audit fix --force`. The second command installs Chromium for tha
   ✓ exported to ./slides-export.pdf
 ```
 
-## Regenerate the Grammar of Graphics chart
+## Regenerate the Grammar of Graphics (GoG) chart
 
 ```bash
 uv run --with-requirements scripts/requirements.txt python scripts/render_gog_chart.py

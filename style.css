@@ -10,3 +10,21 @@
   min-width: 0;
   overflow: hidden;
 }
+
+/* Vertically center images in the leftover space under the title,
+   and in two-column slots. Captions stay with the image. */
+.slidev-layout.default {
+  display: flex;
+  flex-direction: column;
+}
+
+.slidev-layout.default > .grid {
+  margin-block: auto;
+}
+
+.slidev-layout.two-cols-header .col-left,
+.slidev-layout.two-cols-header .col-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}

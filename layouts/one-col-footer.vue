@@ -1,7 +1,7 @@
 <!--
   One-column layout with two optional spanning bottom areas:
   - ::tagline:: sits below main content
-  - ::footer::  is pinned to the slide bottom, footnote size
+  - ::footer::  sits directly below the main content, footnote size
 
   Usage:
   ---
@@ -30,9 +30,9 @@ defineProps({
       <div v-if="$slots.tagline" class="tagline">
         <slot name="tagline" />
       </div>
-    </div>
-    <div v-if="$slots.footer" class="footer">
-      <slot name="footer" />
+      <div v-if="$slots.footer" class="footer">
+        <slot name="footer" />
+      </div>
     </div>
   </div>
 </template>
@@ -56,6 +56,7 @@ defineProps({
 }
 
 .footer {
+  margin-top: 0.5rem;
   font-size: 0.7em;
   opacity: 0.6;
   padding-bottom: 0.25rem;
