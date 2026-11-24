@@ -1,2 +1,33 @@
-# chart-skills-talk
-Slides for the Compute talk on chart skills (Slidev)
+# Chart skills talk
+
+Slidev deck for Anne-Marie Tousch's Compute talk on chart skills.
+
+## Install
+
+```bash
+npm install
+```
+
+## Dev
+
+```bash
+npm run dev
+```
+
+Opens the deck in the browser (default http://localhost:3030).
+
+## Build
+
+```bash
+npm run build
+```
+
+Writes a static site to `dist/`.
+
+## Export PDF
+
+```bash
+npm run export
+```
+
+Needs a Playwright Chromium install (`npx playwright-core install chromium`). Uses `--per-slide` so the page numbers in `global-bottom.vue` are correct. Writes `slides-export.pdf`.

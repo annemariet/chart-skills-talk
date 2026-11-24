@@ -1,0 +1,13 @@
+{
+  "name": "chart-skills-talk",
+  "private": true,
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build",
+    "export": "slidev export --per-slide"
+  },
+  "dependencies": {
+    "@slidev/cli": "52.15.2",
+    "@slidev/theme-seriph": "0.25.0"
+  }
+}
