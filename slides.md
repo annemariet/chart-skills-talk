@@ -53,7 +53,7 @@ layout: two-cols-footer
 
 # Discovery or Communication?
 
-Two different types of goals — Discovery or Communication?
+Two different types of goals: Discovery or Communication?
 
 <div class="flex items-center gap-3 mb-1">
 <img src="/images/portrait-andrew-gelman.gif" class="rounded-full" style="height:40px; width:40px; object-fit:cover" />
@@ -62,7 +62,7 @@ Two different types of goals — Discovery or Communication?
 
 ::left::
 
-**Explore** — **Discovery**
+**Explore:** **Discovery**
 
 <img src="/images/oysters-explore.jpg" class="w-full my-1" style="max-height:88px; object-fit:cover" />
 
@@ -75,7 +75,7 @@ Understand your data before you model it.
 
 ::right::
 
-**Explain** — **Communication**
+**Explain:** **Communication**
 
 <img src="/images/pearl-explain.jpg" class="w-full my-1" style="max-height:88px; object-fit:cover" />
 
@@ -88,7 +88,7 @@ Communicate what you found to someone else.
 
 ::footer::
 
-*Gelman & Unwin, "Infovis and Statistical Graphics: Different Goals, Different Looks" (2013) — [vis14.pdf](http://www.stat.columbia.edu/~gelman/research/published/vis14.pdf)*
+*Gelman & Unwin, "Infovis and Statistical Graphics: Different Goals, Different Looks" (2013), [vis14.pdf](http://www.stat.columbia.edu/~gelman/research/published/vis14.pdf)*
 
 ---
 layout: one-col-footer
@@ -140,25 +140,16 @@ The example shows a cluttered line chart before and after decluttering.
 layout: two-cols-header
 ---
 
-# Be honest
+# Be honest, show rigor
 
 ::left::
-
-<div class="flex flex-col justify-center h-full">
-
-**Show rigor**
 
 - Check the data
 - Label axes
 - Include units
-
-**Be honest**
-
 - Check the lie factor, keep your geometry in check
 - Include your sources
 - Include a baseline
-
-</div>
 
 ::right::
 
