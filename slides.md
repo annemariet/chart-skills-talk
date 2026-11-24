@@ -53,7 +53,7 @@ layout: two-cols-footer
 
 # Discovery or Communication?
 
-Two different types of goals: Discovery or Communication?
+Two different types of goals.
 
 <div class="flex items-center gap-3 mb-1">
 <img src="/images/portrait-andrew-gelman.gif" class="rounded-full" style="height:40px; width:40px; object-fit:cover" />
@@ -62,7 +62,7 @@ Two different types of goals: Discovery or Communication?
 
 ::left::
 
-**Explore:** **Discovery**
+**Explore** (Discovery)
 
 <img src="/images/oysters-explore.jpg" class="w-full my-1" style="max-height:88px; object-fit:cover" />
 
@@ -75,7 +75,7 @@ Understand your data before you model it.
 
 ::right::
 
-**Explain:** **Communication**
+**Explain** (Communication)
 
 <img src="/images/pearl-explain.jpg" class="w-full my-1" style="max-height:88px; object-fit:cover" />
 

@@ -44,12 +44,17 @@ chart = alt.Chart(gm2000).mark_point(
 )
 #endregion
 
-# Legend sizes for a projector; kept out of the slide snippet
+# Legend, axis, and point sizes for a projector; kept out of the slide snippet
 chart = chart.configure_legend(
     labelFontSize=16,
     titleFontSize=18,
     symbolSize=200,
     labelLimit=0,
+).configure_axis(
+    labelFontSize=16,
+    titleFontSize=18,
+).configure_point(
+    size=90,
 )
 
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
