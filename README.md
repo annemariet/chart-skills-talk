@@ -31,3 +31,11 @@ npm run export
 ```
 
 Needs a Playwright Chromium install (`npx playwright-core install chromium`). Uses `--per-slide` so the page numbers in `global-bottom.vue` are correct. Writes `slides-export.pdf`.
+
+## Regenerate the Grammar of Graphics chart
+
+```bash
+uv run --with-requirements scripts/requirements.txt python scripts/render_gog_chart.py
+```
+
+Writes `images/gog-gapminder-2000.png`.

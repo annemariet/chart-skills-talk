@@ -1,6 +1,7 @@
 {
   "name": "chart-skills-talk",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "slidev --open",
     "build": "slidev build",

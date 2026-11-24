@@ -3,3 +3,4 @@ dist/
 .slidev/
 slides-export.pdf
 slides-export/
+__pycache__/
