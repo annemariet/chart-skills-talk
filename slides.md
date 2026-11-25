@@ -239,6 +239,8 @@ Demo setup: [github.com/annemariet/chart-skills-lab](https://github.com/annemari
 
 Skills: [github.com/annemariet/chart-skills](https://github.com/annemariet/chart-skills)
 
+Other chart skills: [evident-charts](https://github.com/rhiever/evident-charts) · [Claude's data-visualization](https://github.com/anthropics/knowledge-work-plugins/blob/main/data/skills/data-visualization/SKILL.md)
+
 ---
 layout: center
 ---
