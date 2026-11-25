@@ -23,23 +23,37 @@ background: /hero-atmosphere.jpg
 </p>
 
 ---
+clicks: 3
+---
 
 # Bad charts are everywhere
 
 We may see charts like these less often now, thanks to agents.
 
-<div class="grid grid-cols-2 gap-3 mt-2">
-<div class="text-center">
-<img src="/images/bad-chart-french-tv-pie.png" class="mx-auto w-full" style="max-height:150px; object-fit:contain" />
+<div class="bad-charts-stack">
+<div class="bad-chart-layer">
+<figure>
+<img src="/images/bad-chart-robot-height-price.png" alt="Humanoid robot lineup compared by height and price" />
+<figcaption><a href="https://www.reddit.com/r/dataisugly/comments/1y0m8bp/humanoid_robot_lineup_compared_by_height_and_price/">r/dataisugly</a></figcaption>
+</figure>
 </div>
-<div class="text-center">
-<img src="/images/bad-chart-fox-news-economic.png" class="mx-auto w-full" style="max-height:150px; object-fit:contain" />
+<div class="bad-chart-layer" v-click>
+<figure>
+<img src="/images/bad-chart-anthropic-bar-scale.png" alt="Anthropic bar chart with a broken scale" />
+<figcaption><a href="https://www.reddit.com/r/dataisugly/comments/1y59kxu/anthropic_makes_8_longer_than_8_and_6_longer_than/">r/dataisugly</a></figcaption>
+</figure>
 </div>
-<div class="text-center">
-<img src="/images/bad-charts-pie-rounding.png" class="mx-auto w-full" style="max-height:150px; object-fit:contain" />
+<div class="bad-chart-layer" v-click>
+<figure>
+<img src="/images/bad-chart-linkedin-drink-drive-limits.jpg" alt="Drink-driving limits tile map of Europe" />
+<figcaption><a href="https://www.reddit.com/r/dataisugly/comments/1y3owbk/found_on_linkedin/">r/dataisugly</a></figcaption>
+</figure>
 </div>
-<div class="text-center">
-<img src="/images/bad-chart-french-tv-bars.png" class="mx-auto w-full" style="max-height:150px; object-fit:contain" />
+<div class="bad-chart-layer" v-click>
+<figure>
+<img src="/images/bad-chart-gold-jewellery-pie.png" alt="3D gold jewellery pie chart" />
+<figcaption><a href="https://www.reddit.com/r/dataisugly/comments/1xzln3v/most_accurate_pie_chart_s/">r/dataisugly</a></figcaption>
+</figure>
 </div>
 </div>
 
@@ -240,6 +254,14 @@ Demo setup: [github.com/annemariet/chart-skills-lab](https://github.com/annemari
 Skills: [github.com/annemariet/chart-skills](https://github.com/annemariet/chart-skills)
 
 Other chart skills: [evident-charts](https://github.com/rhiever/evident-charts) · [Claude's data-visualization](https://github.com/anthropics/knowledge-work-plugins/blob/main/data/skills/data-visualization/SKILL.md)
+
+---
+
+# Takeaways
+
+- Learn the best practices, and stay critical
+- Build your own charts with intent
+- Let agents help you understand, not just produce
 
 ---
 layout: center
