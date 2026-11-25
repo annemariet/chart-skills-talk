@@ -28,3 +28,24 @@
   flex-direction: column;
   justify-content: center;
 }
+
+/* Title slide: stack speaker and event under the title, keep contrast on the hero. */
+.slidev-layout.cover h1 + .title-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35em;
+  margin-top: 0.75rem;
+  opacity: 0.92;
+}
+
+.slidev-layout.cover .title-speaker {
+  font-size: 1.35rem;
+  letter-spacing: 0.01em;
+}
+
+.slidev-layout.cover .title-event {
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  opacity: 0.9;
+}

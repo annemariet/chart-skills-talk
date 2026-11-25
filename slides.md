@@ -11,12 +11,16 @@ transition: slide-left
 mdc: true
 colorSchema: light
 showSlideNumber: true
+layout: cover
+background: /hero-atmosphere.jpg
 ---
 
 # Open Data Visualisation is Beautiful with Altair
 
-Anne-Marie Tousch
-Compute! Paris, November 26th, 2026
+<p class="title-meta">
+<span class="title-speaker">Anne-Marie Tousch</span>
+<span class="title-event">Compute! Paris, November 26th, 2026</span>
+</p>
 
 ---
 
