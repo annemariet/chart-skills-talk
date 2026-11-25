@@ -24,14 +24,6 @@ background: /hero-atmosphere.jpg
 
 ---
 
-# What to expect from this talk
-
-- a primer on datavis best practices
-- an intro to the Grammar of Graphics and Altair
-- a demo of a skill to build charts with intent
-
----
-
 # Bad charts are everywhere
 
 We may see charts like these less often now, thanks to agents.
@@ -52,6 +44,15 @@ We may see charts like these less often now, thanks to agents.
 </div>
 
 <!--They may be better looking with agents, but we need to develop a critical eye-->
+
+---
+
+# What to expect from this talk
+
+- a primer on datavis best practices
+- an intro to the Grammar of Graphics and Altair
+- a demo of a skill to build charts with intent
+
 
 ---
 layout: one-col-footer
