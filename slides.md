@@ -1,6 +1,6 @@
 ---
 theme: seriph
-title: Chart skills
+title: Open Data Visualisation is Beautiful with Altair
 info: |
   Compute talk on chart skills
 highlighter: shiki
@@ -13,9 +13,18 @@ colorSchema: light
 showSlideNumber: true
 ---
 
-# Chart skills
+# Open Data Visualisation is Beautiful with Altair
 
 Anne-Marie Tousch
+Compute! Paris, November 26th, 2026
+
+---
+
+# What to expect from this talk
+
+- a primer on datavis best practices
+- an intro to the Grammar of Graphics and Altair
+- a demo of a skill to build charts with intent
 
 ---
 
@@ -38,6 +47,8 @@ We may see charts like these less often now, thanks to agents.
 </div>
 </div>
 
+<!--They may be better looking with agents, but we need to develop a critical eye-->
+
 ---
 layout: one-col-footer
 ---
@@ -47,6 +58,7 @@ layout: one-col-footer
 ::footer::
 Datasaurus (Matejka & Fitzmaurice, 2017)
 
+<!--Why as data scientists, visualizing data is so important-->
 ---
 layout: two-cols-footer
 ---
@@ -59,6 +71,8 @@ Two different types of goals.
 <img src="/images/portrait-andrew-gelman.gif" class="rounded-full" style="height:40px; width:40px; object-fit:cover" />
 <img src="/images/portrait-antony-unwin.jpeg" class="rounded-full" style="height:40px; width:40px; object-fit:cover" />
 </div>
+
+<!--The first step: know why you are visualizing, define your goal. The difference between explore and exploit has been underlined by 2 researchers in the early 2000s-->
 
 ::left::
 
@@ -96,6 +110,8 @@ layout: one-col-footer
 
 # Preattentive attributes
 
+<!--The key element in dataviz is to take advantage of how our visual system works. Our brain is wired to process visual information in different stages. And the power of dataviz, vs text, is that we can process some information even before we think about it.-->
+
 Processed in < 200ms, *before* conscious attention.
 
 <img src="/images/preattentive-attributes-examples.png" class="w-full mt-2" style="max-height:340px; object-fit:contain" />
@@ -110,6 +126,8 @@ layout: center
 
 # Channels: effectiveness ranks by attribute type
 
+<!--We can rely on some research to rank attributes. It's fairly noisy, but even then, clear patterns emerge-->
+
 <img src="/images/expressiveness-types-and-effectiveness-ranks.png" class="mx-auto mt-2" style="max-height:400px; object-fit:contain" />
 
 <p class="text-sm text-gray-500 mt-2">(Figure 5.1, Munzner, Visualization Analysis and Design, 2014)</p>
@@ -120,7 +138,7 @@ layout: center
 
 <!-- 
 Clutter is any visual element that takes up space but does not increase understanding.
-The example shows a cluttered line chart before and after decluttering.
+You want people to make no effort to grasp your message.
 -->
 
 <div class="grid grid-cols-2 gap-6 mt-4">
@@ -157,11 +175,13 @@ layout: two-cols-header
 
 <img src="/images/truncated-baseline.png" class="w-full mt-2" style="max-height:180px; object-fit:contain" />
 
+<!--As data scientists and engineers, we have to be examples in rigor.-->
+
 ---
 
-# How this vocabulary maps across frameworks
+# How vocabulary maps across frameworks
 
-Grammar of Graphics (GoG)
+The Grammar of Graphics (GoG) formalizes the structure of data charts.
 
 | Munzner | GoG layer | Altair API |
 |---------|-----------|------------|
@@ -175,7 +195,7 @@ Grammar of Graphics (GoG)
 layout: two-cols-header
 ---
 
-# Altair = Grammar of Graphics in Python
+# Altair implements the Grammar of Graphics in Python
 
 ::left::
 
@@ -207,7 +227,7 @@ prepared with <code>&#45;&#45;demo</code>
 
 ::right::
 
-Three arms:
+Three experiments:
 
 - no-skill
 - evident-skill
