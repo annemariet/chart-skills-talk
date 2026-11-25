@@ -72,11 +72,6 @@ layout: two-cols-footer
 
 Two different types of goals.
 
-<div class="flex items-center gap-3 mb-1">
-<img src="/images/portrait-andrew-gelman.gif" class="rounded-full" style="height:40px; width:40px; object-fit:cover" />
-<img src="/images/portrait-antony-unwin.jpeg" class="rounded-full" style="height:40px; width:40px; object-fit:cover" />
-</div>
-
 <!--The first step: know why you are visualizing, define your goal. The difference between explore and exploit has been underlined by 2 researchers in the early 2000s-->
 
 ::left::
