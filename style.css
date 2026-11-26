@@ -22,6 +22,13 @@
   margin-block: auto;
 }
 
+/* Sparse bullet-only slides (e.g. What to expect, Takeaways):
+   keep the title at the top and vertically center only the list
+   in the leftover space below it. */
+.slidev-layout.default > ul {
+  margin-block: auto;
+}
+
 .slidev-layout.two-cols-header .col-left,
 .slidev-layout.two-cols-header .col-right {
   display: flex;
