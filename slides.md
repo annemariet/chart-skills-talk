@@ -220,6 +220,13 @@ layout: two-cols-header
 <img src="/images/gog-gapminder-2000.png" class="w-full" style="max-height:400px; object-fit:contain" />
 
 ---
+layout: none
+class: off-landing
+---
+
+<img src="/images/open-food-facts-landing.png" alt="Open Food Facts landing page" />
+
+---
 layout: section
 ---
 
