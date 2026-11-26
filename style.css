@@ -125,3 +125,19 @@
   height: 100%;
   object-fit: contain;
 }
+
+/* Grammar of Graphics intro: title stays at the top, bullets
+   sit in the leftover space, footer stays clear of the page number.
+   one-col-footer otherwise centers the whole block, including the title. */
+.slidev-layout.one-col-footer.gog-intro .main {
+  justify-content: flex-start;
+}
+
+.slidev-layout.one-col-footer.gog-intro .main > ul {
+  margin-block: auto;
+}
+
+.slidev-layout.one-col-footer.gog-intro .footer {
+  padding-bottom: 1.25rem;
+  padding-right: 3.5rem;
+}

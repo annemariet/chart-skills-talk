@@ -192,6 +192,24 @@ layout: two-cols-header
 <!--As data scientists and engineers, we have to be examples in rigor.-->
 
 ---
+layout: one-col-footer
+layoutClass: gog-intro
+---
+
+# The Grammar of Graphics
+
+A set of building blocks and rules to compose any chart.
+
+- **Data & transforms:** the table, filters, aggregations
+- **Marks (geometry):** what is drawn (points, bars, lines)
+- **Encodings (aesthetics):** mapping columns to visual channels (`x`, `y`, color, size)
+- **Scales & guides:** mapping values to pixels, plus axes and legends
+- **Composition:** layers, facets (small multiples), coordinates
+
+::footer::
+*Wilkinson (1999), "The Grammar of Graphics" · Wickham (2010), "A Layered Grammar of Graphics"*
+
+---
 
 # How vocabulary maps across frameworks
 
