@@ -17,7 +17,7 @@ Workshop source material also lives in the public [annemariet/dataviz-course](ht
 
 ## Licence
 
-Repository code is proposed under the [MIT License](LICENSE) (Anne-Marie Tousch, 2026). Bundled images and downloaded datasets may need separate attribution; see [ATTRIBUTION.md](ATTRIBUTION.md).
+Repository code is released under the [MIT License](LICENSE) (Anne-Marie Tousch, 2026). Bundled images and downloaded datasets may need separate attribution; see [ATTRIBUTION.md](ATTRIBUTION.md).
 
 ## Requirements
 
