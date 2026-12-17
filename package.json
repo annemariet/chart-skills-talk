@@ -5,10 +5,15 @@
   "scripts": {
     "dev": "slidev --open",
     "build": "slidev build",
+    "build:site": "node scripts/build-site.mjs",
+    "verify:dist": "node scripts/verify-dist.mjs",
     "export": "slidev export --per-slide"
   },
   "dependencies": {
     "@slidev/cli": "53.1.0",
     "@slidev/theme-seriph": "0.25.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
   }
 }

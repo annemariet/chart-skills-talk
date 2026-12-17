@@ -1,0 +1,24 @@
+{
+  "site": {
+    "title": "Anne-Marie Tousch",
+    "subtitle": "Slide decks"
+  },
+  "categories": [
+    {
+      "id": "talks",
+      "label": "Talks",
+      "decks": [
+        {
+          "slug": "chart-skills-talk",
+          "title": "Open Data Visualisation is Beautiful with Altair",
+          "description": "Chart skills primer, Grammar of Graphics with Altair, and building charts with intent (Compute! Paris)."
+        }
+      ]
+    },
+    {
+      "id": "courses",
+      "label": "Courses",
+      "decks": []
+    }
+  ]
+}

@@ -18,11 +18,19 @@ Opens the deck in the browser (default http://localhost:3030).
 
 ## Build
 
+Local Slidev output (root `dist/`, default base):
+
 ```bash
 npm run build
 ```
 
-Writes a static site to `dist/`.
+Production hub + deck under `slides.tousch.eu/chart-skills-talk/`:
+
+```bash
+npm run build:site
+```
+
+Writes `dist/index.html`, `dist/chart-skills-talk/`, and `dist/_redirects`. See [docs/deployment.md](docs/deployment.md) for Cloudflare and GitHub Actions setup.
 
 ## Export PDF
 
