@@ -11,12 +11,53 @@ transition: slide-left
 mdc: true
 colorSchema: light
 showSlideNumber: true
+layout: cover
+background: /hero-atmosphere.jpg
 ---
 
 # Open Data Visualisation is Beautiful with Altair
 
-Anne-Marie Tousch
-Compute! Paris, November 26th, 2026
+<p class="title-meta">
+<span class="title-speaker">Anne-Marie Tousch</span>
+<span class="title-event">Compute! Paris, November 26th, 2026</span>
+</p>
+
+---
+clicks: 3
+---
+
+# Bad charts are everywhere
+
+We may see charts like these less often now, thanks to agents.
+
+<div class="bad-charts-stack">
+<div class="bad-chart-layer">
+<figure>
+<img src="/images/bad-chart-robot-height-price.png" alt="Humanoid robot lineup compared by height and price" />
+<figcaption><a href="https://www.reddit.com/r/dataisugly/comments/1y0m8bp/humanoid_robot_lineup_compared_by_height_and_price/">r/dataisugly</a></figcaption>
+</figure>
+</div>
+<div class="bad-chart-layer" v-click>
+<figure>
+<img src="/images/bad-chart-anthropic-bar-scale.png" alt="Anthropic bar chart with a broken scale" />
+<figcaption><a href="https://www.reddit.com/r/dataisugly/comments/1y59kxu/anthropic_makes_8_longer_than_8_and_6_longer_than/">r/dataisugly</a></figcaption>
+</figure>
+</div>
+<div class="bad-chart-layer" v-click>
+<figure>
+<img src="/images/bad-chart-linkedin-drink-drive-limits.jpg" alt="Drink-driving limits tile map of Europe" />
+<figcaption><a href="https://www.reddit.com/r/dataisugly/comments/1y3owbk/found_on_linkedin/">r/dataisugly</a></figcaption>
+</figure>
+</div>
+<div class="bad-chart-layer" v-click>
+<figure>
+<img src="/images/bad-chart-gold-jewellery-pie.png" alt="3D gold jewellery pie chart" />
+<figcaption><a href="https://www.reddit.com/r/dataisugly/comments/1xzln3v/most_accurate_pie_chart_s/">r/dataisugly</a></figcaption>
+</figure>
+</div>
+</div>
+
+<!--They may be better looking with agents, but we need to develop a critical eye-->
 
 ---
 
@@ -26,28 +67,6 @@ Compute! Paris, November 26th, 2026
 - an intro to the Grammar of Graphics and Altair
 - a demo of a skill to build charts with intent
 
----
-
-# Bad charts are everywhere
-
-We may see charts like these less often now, thanks to agents.
-
-<div class="grid grid-cols-2 gap-3 mt-2">
-<div class="text-center">
-<img src="/images/bad-chart-french-tv-pie.png" class="mx-auto w-full" style="max-height:150px; object-fit:contain" />
-</div>
-<div class="text-center">
-<img src="/images/bad-chart-fox-news-economic.png" class="mx-auto w-full" style="max-height:150px; object-fit:contain" />
-</div>
-<div class="text-center">
-<img src="/images/bad-charts-pie-rounding.png" class="mx-auto w-full" style="max-height:150px; object-fit:contain" />
-</div>
-<div class="text-center">
-<img src="/images/bad-chart-french-tv-bars.png" class="mx-auto w-full" style="max-height:150px; object-fit:contain" />
-</div>
-</div>
-
-<!--They may be better looking with agents, but we need to develop a critical eye-->
 
 ---
 layout: one-col-footer
@@ -66,11 +85,6 @@ layout: two-cols-footer
 # Discovery or Communication?
 
 Two different types of goals.
-
-<div class="flex items-center gap-3 mb-1">
-<img src="/images/portrait-andrew-gelman.gif" class="rounded-full" style="height:40px; width:40px; object-fit:cover" />
-<img src="/images/portrait-antony-unwin.jpeg" class="rounded-full" style="height:40px; width:40px; object-fit:cover" />
-</div>
 
 <!--The first step: know why you are visualizing, define your goal. The difference between explore and exploit has been underlined by 2 researchers in the early 2000s-->
 
@@ -178,6 +192,24 @@ layout: two-cols-header
 <!--As data scientists and engineers, we have to be examples in rigor.-->
 
 ---
+layout: one-col-footer
+layoutClass: gog-intro
+---
+
+# The Grammar of Graphics
+
+A set of building blocks and rules to compose any chart.
+
+- **Data & transforms:** the table, filters, aggregations
+- **Marks (geometry):** what is drawn (points, bars, lines)
+- **Encodings (aesthetics):** mapping columns to visual channels (`x`, `y`, color, size)
+- **Scales & guides:** mapping values to pixels, plus axes and legends
+- **Composition:** layers, facets (small multiples), coordinates
+
+::footer::
+*Wilkinson (1999), "The Grammar of Graphics" · Wickham (2010), "A Layered Grammar of Graphics"*
+
+---
 
 # How vocabulary maps across frameworks
 
@@ -204,6 +236,13 @@ layout: two-cols-header
 ::right::
 
 <img src="/images/gog-gapminder-2000.png" class="w-full" style="max-height:400px; object-fit:contain" />
+
+---
+layout: none
+class: off-landing
+---
+
+<img src="/images/open-food-facts-landing.png" alt="Open Food Facts landing page" />
 
 ---
 layout: section
@@ -238,6 +277,16 @@ Three experiments:
 Demo setup: [github.com/annemariet/chart-skills-lab](https://github.com/annemariet/chart-skills-lab)
 
 Skills: [github.com/annemariet/chart-skills](https://github.com/annemariet/chart-skills)
+
+Other chart skills: [evident-charts](https://github.com/rhiever/evident-charts) · [Claude's data-visualization](https://github.com/anthropics/knowledge-work-plugins/blob/main/data/skills/data-visualization/SKILL.md)
+
+---
+
+# Takeaways
+
+- Learn the best practices, and stay critical
+- Build your own charts with intent
+- Let agents help you understand, not just produce
 
 ---
 layout: center

@@ -22,9 +22,122 @@
   margin-block: auto;
 }
 
+/* Sparse bullet-only slides (e.g. What to expect, Takeaways):
+   keep the title at the top and vertically center only the list
+   in the leftover space below it. */
+.slidev-layout.default > ul {
+  margin-block: auto;
+}
+
 .slidev-layout.two-cols-header .col-left,
 .slidev-layout.two-cols-header .col-right {
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+/* Title slide: stack speaker and event under the title, keep contrast on the hero. */
+.slidev-layout.cover h1 + .title-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35em;
+  margin-top: 0.75rem;
+  opacity: 0.92;
+}
+
+.slidev-layout.cover .title-speaker {
+  font-size: 1.35rem;
+  letter-spacing: 0.01em;
+}
+
+.slidev-layout.cover .title-event {
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  opacity: 0.9;
+}
+
+/* Bad-charts stack: one full-size chart at a time in the leftover
+   space under the title. Later click layers sit on top with an
+   opaque background so the previous chart is covered, not clipped. */
+.slidev-layout.default .bad-charts-stack {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  margin: 0;
+}
+
+.slidev-layout.default .bad-charts-stack .bad-chart-layer {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  min-height: 0;
+}
+
+.slidev-layout.default .bad-charts-stack figure {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: center;
+  min-height: 0;
+}
+
+.slidev-layout.default .bad-charts-stack img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  min-width: 0;
+  min-height: 0;
+}
+
+.slidev-layout.default .bad-charts-stack figcaption {
+  margin: 0.12rem 0 0;
+  padding: 0;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  color: rgb(107 114 128);
+}
+
+
+/* Full-bleed Open Food Facts landing screenshot: no padding, no clipping. */
+.slidev-layout.off-landing {
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  overflow: hidden;
+}
+
+.slidev-layout.off-landing img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Grammar of Graphics intro: title stays at the top, bullets
+   sit in the leftover space, footer stays clear of the page number.
+   one-col-footer otherwise centers the whole block, including the title. */
+.slidev-layout.one-col-footer.gog-intro .main {
+  justify-content: flex-start;
+}
+
+.slidev-layout.one-col-footer.gog-intro .main > ul {
+  margin-block: auto;
+}
+
+.slidev-layout.one-col-footer.gog-intro .footer {
+  padding-bottom: 1.25rem;
+  padding-right: 3.5rem;
 }
