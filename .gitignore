@@ -6,3 +6,9 @@ worker/deck-slugs.mjs
 slides-export.pdf
 slides-export/
 __pycache__/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store

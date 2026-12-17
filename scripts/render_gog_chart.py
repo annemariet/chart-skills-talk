@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Render the first Altair example from dataviz-course notebooks/02_gog_altair.py.
+"""Render the Gapminder 2000 scatter used on the GoG slide.
 
-The chart construction is the Gapminder 2000 scatter in that notebook
-(mark_point, fertility × life expectancy, color by region). The region
-labels and data load follow the same notebook cells.
+Chart construction matches the first Altair example in
+https://github.com/annemariet/dataviz-course (notebook ``02_gog_altair.py``):
+``mark_point``, fertility vs life expectancy, color by region.
 
 Run from the repo root:
 
@@ -20,7 +20,7 @@ from vega_datasets import data as vega_data
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "images" / "gog-gapminder-2000.png"
 
-# Data load and region mapping: notebooks/02_gog_altair.py (gapminder cell)
+# Data load and region mapping: dataviz-course notebooks/02_gog_altair.py (gapminder cell)
 gapminder = vega_data.gapminder()
 region_names = {
     0: "South Asia",
