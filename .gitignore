@@ -1,5 +1,6 @@
 node_modules/
 .wrangler/
+shared/
 dist/
 worker/deck-slugs.mjs
 .slidev/
