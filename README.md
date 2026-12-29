@@ -43,6 +43,13 @@ npm run build
 
 Success: `dist/` is created and the command ends with `built in …` with exit code 0. `node_modules/` and `dist/` are gitignored and should not be committed.
 
+## Publishing
+
+Tagged releases attach a zip of the deck built for `/talks/chart-skills-talk/` on the main site.
+
+- Push an annotated or lightweight tag `vX.Y.Z`; the [Release slides zip](.github/workflows/release.yml) workflow runs `npm ci`, builds with that base path, and uploads `chart-skills-talk-slides.zip` to the GitHub release for the tag.
+- Local equivalent (same artifact): `npm run build:release` → `chart-skills-talk-slides.zip` in the repo root (gitignored).
+
 ## Export PDF
 
 `npm run export` runs `slidev export --per-slide` so page numbers in `global-bottom.vue` stay correct.
