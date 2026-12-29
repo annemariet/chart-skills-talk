@@ -1,7 +1,7 @@
 {
   "site": {
-    "title": "Anne-Marie Tousch",
-    "subtitle": "Slide decks"
+    "title": "Slide decks",
+    "lead": "Talk and course slide decks."
   },
   "categories": [
     {
@@ -11,7 +11,10 @@
         {
           "slug": "chart-skills-talk",
           "title": "Open Data Visualisation is Beautiful with Altair",
-          "description": "Chart skills primer, Grammar of Graphics with Altair, and building charts with intent (Compute! Paris)."
+          "description": "Chart skills primer, Grammar of Graphics with Altair, and building charts with intent.",
+          "date": "2026-11-26",
+          "venue": "Compute! Paris",
+          "venueUrl": "https://compute.events/paris2026/"
         }
       ]
     },

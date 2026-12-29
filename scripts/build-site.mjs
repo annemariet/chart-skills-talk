@@ -8,6 +8,7 @@ const dist = path.join(root, "dist");
 const hubDir = path.join(root, "hub");
 const deckSlug = "chart-skills-talk";
 const deckOut = path.join(dist, deckSlug);
+const siteHome = "https://anne-marie.tousch.eu/";
 
 function readManifest() {
   const raw = fs.readFileSync(path.join(hubDir, "decks.json"), "utf8");
@@ -22,27 +23,60 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
+function formatDisplayDate(isoDate) {
+  const parsed = new Date(`${isoDate}T12:00:00Z`);
+  if (Number.isNaN(parsed.getTime())) return escapeHtml(isoDate);
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(parsed);
+}
+
+function renderDeckMeta(deck) {
+  const parts = [];
+  if (deck.date) {
+    parts.push(
+      `<time datetime="${escapeHtml(deck.date)}">${formatDisplayDate(deck.date)}</time>`,
+    );
+  }
+  if (deck.venue) {
+    const venueLabel = escapeHtml(deck.venue);
+    if (deck.venueUrl) {
+      parts.push(
+        `<a href="${escapeHtml(deck.venueUrl)}" rel="noopener noreferrer">${venueLabel}</a>`,
+      );
+    } else {
+      parts.push(`<span>${venueLabel}</span>`);
+    }
+  }
+  if (parts.length === 0) return "";
+  return `    <p class="deck-meta">${parts.join(" · ")}</p>`;
+}
+
 function renderHubIndex(manifest) {
   const { site, categories } = manifest;
   const sections = categories
     .map((category) => {
       const items =
         category.decks.length === 0
-          ? `<p class="empty">Nothing here yet. New course decks will show up in this list.</p>`
+          ? `<p class="empty">Nothing here yet.</p>`
           : `<ul class="deck-list">
 ${category.decks
   .map(
     (deck) => `  <li>
     <a href="/${escapeHtml(deck.slug)}/"><span class="deck-title">${escapeHtml(deck.title)}</span></a>
+${renderDeckMeta(deck)}
     <p class="deck-desc">${escapeHtml(deck.description)}</p>
   </li>`,
   )
   .join("\n")}
 </ul>`;
-      return `    <section class="category" aria-labelledby="cat-${escapeHtml(category.id)}">
-      <h2 id="cat-${escapeHtml(category.id)}">${escapeHtml(category.label)}</h2>
+      return `      <section class="hub-section" aria-labelledby="cat-${escapeHtml(category.id)}">
+        <h2 class="section-heading" id="cat-${escapeHtml(category.id)}">${escapeHtml(category.label)}</h2>
 ${items}
-    </section>`;
+      </section>`;
     })
     .join("\n");
 
@@ -51,114 +85,25 @@ ${items}
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${escapeHtml(site.title)} · ${escapeHtml(site.subtitle)}</title>
-  <meta name="description" content="Talk and course slide decks by ${escapeHtml(site.title)}.">
+  <title>${escapeHtml(site.title)} — Anne-Marie Tousch</title>
+  <meta name="description" content="${escapeHtml(site.lead)}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: light;
-      --bg: #f6f7f8;
-      --surface: #ffffff;
-      --text: #1c2430;
-      --muted: #5a6572;
-      --border: #dde3ea;
-      --accent: #2f5d62;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "IBM Plex Sans", system-ui, sans-serif;
-      font-size: 1rem;
-      line-height: 1.55;
-      color: var(--text);
-      background: linear-gradient(180deg, var(--bg) 0%, #eef1f4 100%);
-    }
-    main {
-      max-width: 42rem;
-      margin: 0 auto;
-      padding: 3rem 1.5rem 4rem;
-    }
-    header {
-      margin-bottom: 2.5rem;
-    }
-    h1 {
-      font-family: "Source Serif 4", Georgia, serif;
-      font-weight: 600;
-      font-size: clamp(1.75rem, 4vw, 2.25rem);
-      margin: 0 0 0.35rem;
-      letter-spacing: -0.02em;
-    }
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-    .category {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem 1.35rem 1.35rem;
-      margin-bottom: 1.25rem;
-      box-shadow: 0 1px 2px rgba(28, 36, 48, 0.04);
-    }
-    h2 {
-      font-family: "Source Serif 4", Georgia, serif;
-      font-size: 1.15rem;
-      font-weight: 600;
-      margin: 0 0 1rem;
-      color: var(--accent);
-    }
-    .deck-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    .deck-list li + li {
-      margin-top: 1rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
-    }
-    .deck-list a {
-      text-decoration: none;
-      color: var(--text);
-    }
-    .deck-list a:hover .deck-title {
-      color: var(--accent);
-    }
-    .deck-title {
-      font-weight: 500;
-      display: block;
-    }
-    .deck-desc {
-      margin: 0.35rem 0 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .empty {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    footer {
-      margin-top: 2rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/hub.css">
 </head>
-<body>
-  <main>
-    <header>
-      <h1>${escapeHtml(site.title)}</h1>
-      <p class="subtitle">${escapeHtml(site.subtitle)}</p>
-    </header>
+<body class="hub-page">
+  <header class="site-header wide">
+    <nav class="nav-left" aria-label="Site">
+      <a href="${siteHome}">anne-marie.tousch.eu</a>
+    </nav>
+    <a class="brand" href="${siteHome}">Anne-Marie Tousch, PhD</a>
+  </header>
+  <main class="hub-main">
+    <h1 class="page-title">${escapeHtml(site.title)}</h1>
+    <p class="page-lead">${escapeHtml(site.lead)}</p>
+    <div class="divider" aria-hidden="true"></div>
 ${sections}
-    <footer>
-      <p>Hosted at <strong>slides.tousch.eu</strong>. Each deck lives at its own path.</p>
-    </footer>
   </main>
 </body>
 </html>
@@ -183,9 +128,9 @@ execSync(
   { cwd: root, stdio: "inherit" },
 );
 
-// Slidev emits a Netlify-style _redirects that Wrangler rejects (infinite loop with index.html).
 fs.rmSync(path.join(deckOut, "_redirects"), { force: true });
 
+fs.copyFileSync(path.join(hubDir, "hub.css"), path.join(dist, "hub.css"));
 fs.writeFileSync(path.join(dist, "index.html"), renderHubIndex(manifest), "utf8");
 writeDeckSlugsModule(manifest);
 

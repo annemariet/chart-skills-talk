@@ -1,0 +1,180 @@
+/* Design tokens from annemariet/tousch-eu src/styles/global.css */
+:root {
+  --bg-paper: #f7f6f2;
+  --bg-card: #fffdf9;
+  --border-warm: #e2dec9;
+  --border-card: #dcd8cc;
+  --text-ink: #1c2420;
+  --text-heading: #18221d;
+  --text-body: #36423b;
+  --text-muted: #525e57;
+  --green-forest: #1e4d38;
+  --green-forest-hover: #153828;
+  --green-sage: #4a7c59;
+  --gold-accent: #c89b3c;
+  --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino,
+    Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg-paper);
+  color: var(--text-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.hub-page {
+  background-color: var(--bg-paper);
+  color: var(--text-ink);
+  min-height: 100vh;
+  padding: 3.5rem 2rem 3.25rem;
+}
+
+a {
+  color: var(--green-forest);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--green-sage);
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto 2.5rem;
+}
+
+.nav-left {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.nav-left a {
+  font-weight: 500;
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-ink);
+  letter-spacing: -0.01em;
+}
+
+.hub-main {
+  width: 100%;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.page-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 400;
+  color: var(--text-heading);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+}
+
+.page-lead {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.55;
+  margin-bottom: 2rem;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border-warm);
+  opacity: 0.8;
+  margin: 2rem 0;
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--text-heading);
+  margin-bottom: 1.25rem;
+}
+
+.deck-list {
+  list-style: none;
+}
+
+.deck-list li + li {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-warm);
+}
+
+.deck-title {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--text-ink);
+  display: block;
+  line-height: 1.35;
+}
+
+.deck-list a:hover .deck-title {
+  color: var(--green-forest);
+}
+
+.deck-meta {
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.deck-meta time {
+  font-weight: 500;
+  color: var(--text-body);
+}
+
+.deck-meta a {
+  font-weight: 500;
+}
+
+.deck-desc {
+  margin: 0.5rem 0 0;
+  color: var(--text-body);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.empty {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 640px) {
+  body.hub-page {
+    padding: 1.5rem 1.25rem 2.5rem;
+  }
+
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+  }
+}

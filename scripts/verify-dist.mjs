@@ -22,6 +22,12 @@ const hubHtml = fs.readFileSync(indexPath, "utf8");
 if (!hubHtml.includes("Talks") || !hubHtml.includes("Courses")) {
   fail("hub index missing category headings");
 }
+if (!hubHtml.includes("anne-marie.tousch.eu")) {
+  fail("hub index missing link back to main site");
+}
+if (!fs.existsSync(path.join(dist, "hub.css"))) {
+  fail("missing dist/hub.css");
+}
 if (!hubHtml.includes(`href="/${deckSlug}/"`)) {
   fail("hub index missing deck link");
 }
