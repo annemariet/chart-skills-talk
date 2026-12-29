@@ -1,84 +1,89 @@
 # Deploying slides.tousch.eu
 
-This repository publishes the **slides hub** at [https://slides.tousch.eu/](https://slides.tousch.eu/) and the Chart skills talk deck at [https://slides.tousch.eu/chart-skills-talk/](https://slides.tousch.eu/chart-skills-talk/). Deployment uses **Cloudflare Workers Static Assets** and is **independent** of the `annemariet/tousch-eu` site and its API tokens.
+This repository publishes the **slides hub** at [https://slides.tousch.eu/](https://slides.tousch.eu/) and the Chart skills talk deck at [https://slides.tousch.eu/chart-skills-talk/](https://slides.tousch.eu/chart-skills-talk/). Deployment uses **Cloudflare Workers Static Assets** and a **dedicated** GitHub Actions token (not the main personal site repo).
+
+`wrangler.jsonc` sets `workers_dev: false` and `preview_urls: false` so the site is not served on `*.workers.dev` after deploy. Local preview still uses `wrangler dev`.
 
 ## What gets built
 
 - `npm run build:site` writes:
-  - `dist/index.html` — categorized hub (Talks / Courses) from `hub/decks.json`
-  - `dist/chart-skills-talk/` — Slidev build with `--base /chart-skills-talk/`
-  - `worker/deck-slugs.mjs` — generated slug list for SPA fallback in `worker/index.mjs`
+  - `dist/index.html` and `dist/hub.css` from `hub/decks.json`
+  - `dist/chart-skills-talk/` (Slidev with `--base /chart-skills-talk/`)
+  - `worker/deck-slugs.mjs` for SPA routing in `worker/index.mjs`
 
-## Cloudflare Dashboard (one-time)
+Security headers (`X-Content-Type-Options`, `Referrer-Policy`, `Content-Security-Policy: frame-ancestors 'none'`) are applied on every response in the Worker because `run_worker_first` is enabled.
 
-**Hard constraints (do not skip):**
+## Cloudflare API token (minimum scope)
 
-- Only attach the hostname **`slides.tousch.eu`**. Do **not** move apex **`tousch.eu`** DNS or MX to Cloudflare for this work.
-- Do **not** enable **Cloudflare Email Routing** on apex `tousch.eu` (OVH MX/SPF must stay as they are).
-- Create a **new** API token for this hub. Do **not** reuse the `tousch-eu` deployment token.
+Create a **new** user or account API token for this repository only. Do **not** reuse tokens from other projects.
 
-### Machine: your laptop or Cloud Agent
-
-1. Open **Cloudflare Dashboard** → **My Profile** → **API Tokens** → **Create Token**.
-
-2. Use **Edit Cloudflare Workers** template, or custom token with at least:
-   - Account → Workers Scripts → Edit
-   - Account → Workers KV Storage → Edit (if prompted)
-   - Zone → Workers Routes → Edit (for `tousch.eu` zone, only if you attach routes via API)
-
-3. Create the token and copy it once.
-
-**Success check:** token appears in the token list with the scopes above.
+**Strongest isolation:** use a separate Cloudflare account for `slides.tousch.eu` so a leaked token cannot affect other zones.
 
 ### Machine: Cloudflare Dashboard
 
-1. **Workers & Pages** → worker **`slides-tousch-eu`** (created on first `wrangler deploy`) → **Settings** → **Domains & Routes**.
+1. Open [API Tokens](https://dash.cloudflare.com/profile/api-tokens) (**My Profile → API Tokens**, or **Manage account → Account API tokens**).
 
-2. Add custom domain **`slides.tousch.eu`** (subdomain only).
+2. **Create Token → Create Custom Token** (do not use the broad “Edit Cloudflare Workers” template).
 
-3. In DNS for zone `tousch.eu`, ensure `slides` points to the Worker (dashboard usually offers the CNAME/A record).
+3. **Permissions** (exact names in the [permissions reference](https://developers.cloudflare.com/fundamentals/api/reference/permissions/)):
+   - Account → **Workers Scripts** → **Edit**
 
-**Success check:** visiting `https://slides.tousch.eu/` serves the hub after a successful deploy.
+4. **Account resources:** include only the account that owns this Worker.
+
+5. Do **not** grant: Workers KV Storage, Workers R2 Storage, Workers Routes, Zone settings, or any **Zone** permission. Custom domain attachment is done once in the dashboard (below), not via this token.
+
+6. Create the token and copy it once.
+
+**Success check:** token list shows only **Workers Scripts — Edit** on the chosen account.
 
 ### Machine: GitHub (`annemariet/chart-skills-talk`)
 
-1. **Settings** → **Secrets and variables** → **Actions** → **New repository secret**:
+1. **Settings → Secrets and variables → Actions** → add:
 
 ```text
 CLOUDFLARE_API_TOKEN
-```
-
-Paste the dedicated slides hub token (not the tousch-eu token).
-
-2. Add:
-
-```text
 CLOUDFLARE_ACCOUNT_ID
 ```
 
-From Cloudflare Dashboard → any zone → **Overview** → **Account ID** in the right column.
+**Success check:** both secrets exist; values are hidden.
 
-**Success check:** repository secrets list shows both names; values are hidden.
+## Custom domain (dashboard, one-time)
+
+Attach **`slides.tousch.eu`** manually. The deploy token does not need route or DNS permissions.
+
+### Machine: Cloudflare Dashboard
+
+1. [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) → Worker **`slides-tousch-eu`** (created on first deploy).
+
+2. **Settings → Domains & Routes → Add → Custom Domain**.
+
+3. Enter **`slides.tousch.eu`** and confirm.
+
+Cloudflare creates the DNS records and certificate for that hostname. See [Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/#set-up-a-custom-domain-in-the-dashboard).
+
+**Success check:** `https://slides.tousch.eu/` serves the hub after a successful deploy.
+
+## DNS and mail (read before you change anything)
+
+- Apex **`tousch.eu`** nameservers are already on Cloudflare.
+- **Mail stays at OVH:** keep MX and SPF records pointing to OVH. Do **not** enable **Cloudflare Email Routing** on apex `tousch.eu`.
+- For this project, **do not** edit apex DNS or MX. Only attach the **`slides.tousch.eu`** custom domain to the Worker as above.
 
 ## CI deploy
 
-Pushes to **`main`** run `.github/workflows/deploy.yml`: `npm run build:site`, `npm run verify:dist`, then `wrangler deploy`. Pull requests only run `.github/workflows/pr-site-check.yml` (build + verify, no deploy).
+Pushes to **`main`** run `.github/workflows/deploy.yml`:
 
-## Adding a deck from another repo (multi-deck hub)
+1. **build** job (no secrets): `npm ci`, `build:site`, `verify:dist`, upload `dist/`, `worker/`, `wrangler.jsonc`.
 
-Each Slidev repo can deploy **only its slug** under the same hostname using **Worker routes** and its **own** API token:
+2. **deploy** job: download artifact, `npx wrangler@4.176.0 deploy` with the repository secrets.
 
-1. Build with `slidev build --base /<slug>/ -o dist/<slug>/ --router-mode history`.
+Pull requests run `.github/workflows/pr-site-check.yml` only (build + verify, no deploy).
 
-2. Deploy static files to a Worker that serves `directory: "./dist"` **or** use a route pattern on the account:
+## Adding another deck
 
-   - Route: `slides.tousch.eu/<slug>/*` → that repo’s Worker.
+Build with `slidev build --base /<slug>/ -o dist/<slug>/ --router-mode history`, add a manifest entry in `hub/decks.json`, redeploy this repo. Other repos can use their own scoped **Workers Scripts — Edit** tokens.
 
-3. Use a **scoped token** limited to that Worker (or to Workers Routes on the zone), not shared with `tousch-eu` or this repo unless you intend full hub updates.
-
-4. Add an entry to `hub/decks.json` in **this** repo and redeploy the hub when you want the index page to list the new deck (or maintain a shared manifest later).
-
-SPA deep links (e.g. `/chart-skills-talk/2`) are handled by `worker/index.mjs` using slugs from `hub/decks.json` (emitted as `worker/deck-slugs.mjs` during `build:site`).
+SPA deep links use `worker/index.mjs` and generated `worker/deck-slugs.mjs`.
 
 ## Local preview
 
@@ -96,4 +101,4 @@ npm run build:site
 npx wrangler dev --port 8788
 ```
 
-**Success check:** open `http://localhost:8788/`, `http://localhost:8788/chart-skills-talk/`, and `http://localhost:8788/chart-skills-talk/2` with no 404 on assets or slide navigation.
+**Success check:** `http://localhost:8788/`, `/chart-skills-talk/`, and `/chart-skills-talk/2` return 200 with security headers on responses.

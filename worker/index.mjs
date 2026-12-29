@@ -1,5 +1,23 @@
 import { deckSlugs } from "./deck-slugs.mjs";
 
+const SECURITY_HEADERS = {
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Content-Security-Policy": "frame-ancestors 'none'",
+};
+
+function withSecurityHeaders(response) {
+  const headers = new Headers(response.headers);
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+    headers.set(name, value);
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 function trailingSlashRedirect(url) {
   for (const slug of deckSlugs) {
     if (url.pathname === `/${slug}`) {
@@ -32,23 +50,32 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const redirect = trailingSlashRedirect(url);
-    if (redirect) return redirect;
+    if (redirect) return withSecurityHeaders(redirect);
 
+    let response;
     if (url.pathname === "/" || url.pathname === "/index.html") {
-      return env.ASSETS.fetch(request);
+      response = await env.ASSETS.fetch(request);
+    } else {
+      let matched = false;
+      for (const slug of deckSlugs) {
+        if (isDeckAsset(url.pathname, slug) || isDeckIndex(url.pathname, slug)) {
+          response = await env.ASSETS.fetch(request);
+          matched = true;
+          break;
+        }
+        if (shouldSpaFallback(url.pathname, slug)) {
+          const indexUrl = new URL(`/${slug}/index.html`, url.origin);
+          const indexRequest = new Request(indexUrl, { headers: request.headers });
+          response = await env.ASSETS.fetch(indexRequest);
+          matched = true;
+          break;
+        }
+      }
+      if (!matched) {
+        response = await env.ASSETS.fetch(request);
+      }
     }
 
-    for (const slug of deckSlugs) {
-      if (isDeckAsset(url.pathname, slug) || isDeckIndex(url.pathname, slug)) {
-        return env.ASSETS.fetch(request);
-      }
-      if (shouldSpaFallback(url.pathname, slug)) {
-        const indexUrl = new URL(`/${slug}/index.html`, url.origin);
-        const indexRequest = new Request(indexUrl, { headers: request.headers });
-        return env.ASSETS.fetch(indexRequest);
-      }
-    }
-
-    return env.ASSETS.fetch(request);
+    return withSecurityHeaders(response);
   },
 };

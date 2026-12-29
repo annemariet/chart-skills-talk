@@ -53,6 +53,28 @@ if (!fs.readFileSync(deckSlugsPath, "utf8").includes(`"${deckSlug}"`)) {
   fail("worker/deck-slugs.mjs missing deck slug");
 }
 
+const wranglerPath = path.join(root, "wrangler.jsonc");
+const wranglerText = fs.readFileSync(wranglerPath, "utf8");
+if (!wranglerText.includes('"workers_dev": false')) {
+  fail("wrangler.jsonc must set workers_dev to false");
+}
+if (!wranglerText.includes('"preview_urls": false')) {
+  fail("wrangler.jsonc must set preview_urls to false");
+}
+
+const workerPath = path.join(root, "worker", "index.mjs");
+const workerSource = fs.readFileSync(workerPath, "utf8");
+for (const header of [
+  "X-Content-Type-Options",
+  "Referrer-Policy",
+  "Content-Security-Policy",
+  "frame-ancestors 'none'",
+]) {
+  if (!workerSource.includes(header)) {
+    fail(`worker/index.mjs missing security header config: ${header}`);
+  }
+}
+
 const slugs = manifest.categories.flatMap((c) => c.decks.map((d) => d.slug));
 for (const slug of slugs) {
   const deckDir = path.join(dist, slug);
