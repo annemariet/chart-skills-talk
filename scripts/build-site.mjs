@@ -57,12 +57,11 @@ function renderDeckMeta(deck) {
 
 function renderHubIndex(manifest) {
   const { site, categories } = manifest;
+  // Categories with no decks are hidden; they appear once a deck is added to hub/decks.json.
   const sections = categories
+    .filter((category) => category.decks.length > 0)
     .map((category) => {
-      const items =
-        category.decks.length === 0
-          ? `<p class="empty">Nothing here yet.</p>`
-          : `<ul class="deck-list">
+      const items = `<ul class="deck-list">
 ${category.decks
   .map(
     (deck) => `  <li>

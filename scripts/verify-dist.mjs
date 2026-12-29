@@ -19,8 +19,16 @@ if (!fs.existsSync(indexPath)) fail("missing dist/index.html");
 if (!fs.existsSync(deckIndexPath)) fail(`missing dist/${deckSlug}/index.html`);
 
 const hubHtml = fs.readFileSync(indexPath, "utf8");
-if (!hubHtml.includes("Talks") || !hubHtml.includes("Courses")) {
-  fail("hub index missing category headings");
+const manifestPath = path.join(root, "hub", "decks.json");
+const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+for (const category of manifest.categories) {
+  const heading = `id="cat-${category.id}"`;
+  if (category.decks.length > 0 && !hubHtml.includes(heading)) {
+    fail(`hub index missing category heading for ${category.id}`);
+  }
+  if (category.decks.length === 0 && hubHtml.includes(heading)) {
+    fail(`hub index shows empty category ${category.id}`);
+  }
 }
 if (!hubHtml.includes("anne-marie.tousch.eu")) {
   fail("hub index missing link back to main site");
@@ -45,8 +53,6 @@ if (!fs.readFileSync(deckSlugsPath, "utf8").includes(`"${deckSlug}"`)) {
   fail("worker/deck-slugs.mjs missing deck slug");
 }
 
-const manifestPath = path.join(root, "hub", "decks.json");
-const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 const slugs = manifest.categories.flatMap((c) => c.decks.map((d) => d.slug));
 for (const slug of slugs) {
   const deckDir = path.join(dist, slug);
