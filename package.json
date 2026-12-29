@@ -10,10 +10,15 @@
     "export": "slidev export --per-slide"
   },
   "dependencies": {
-    "@slidev/cli": "53.1.0",
+    "@slidev/addon-comark": "53.7.0",
+    "@slidev/cli": "53.7.0",
     "@slidev/theme-seriph": "0.25.0"
   },
   "devDependencies": {
     "wrangler": "^4.176.0"
+  },
+  "overrides": {
+    "dompurify": "3.5.2",
+    "image-size": "2.4.0"
   }
 }
